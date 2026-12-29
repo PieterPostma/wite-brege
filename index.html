@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#23372f">
+<title>Wite Brege · wie doet de paarden</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{
+  --paper:#f5f0e6; --card:#fffdf8; --ink:#23372f; --soft:#6d7b72; --line:#e2dccd;
+  --Y:#c8553d; --P:#2a7f86; --M:#e3b23c; --warn:#b3261e;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper)}
+body{margin:0 auto;max-width:540px;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+  padding:0 12px calc(86px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+
+header{display:flex;align-items:center;gap:12px;padding:18px 2px 12px}
+header svg{flex:none}
+header h1{font:700 26px/1 Georgia,"Times New Roman",serif;letter-spacing:.2px}
+header p{font-size:13px;color:var(--soft);margin-top:3px}
+
+.today{background:var(--ink);color:#f5f0e6;border-radius:18px;padding:16px}
+.today .kop{font-size:12px;letter-spacing:.09em;text-transform:uppercase;opacity:.7}
+.today .datum{font:700 20px/1.2 Georgia,serif;margin:2px 0 12px}
+.rij{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.14);min-height:50px}
+.rij .deel{width:92px;flex:none;font-weight:600}
+.rij .wie{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-items:center}
+.chip{display:inline-flex;align-items:center;border-radius:99px;padding:5px 12px;font-weight:700;font-size:15px}
+.p-Y{background:var(--Y);color:#fff}.p-P{background:var(--P);color:#fff}.p-M{background:var(--M);color:#2b2205}
+.niemand{color:#ffb4a8;font-weight:600}
+.ikdoe{margin-left:auto;background:#f5f0e6;color:var(--ink);border-radius:99px;padding:7px 13px;font-weight:700;font-size:14px}
+.today .extra{font-size:14px;opacity:.85;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
+.today .extra b{font-weight:700}
+.today .extra div+div{margin-top:4px}
+
+.kiezer{position:sticky;top:0;z-index:5;background:var(--paper);padding:12px 0 8px;margin-top:6px}
+.kiezer .lab{font-size:12px;color:var(--soft);margin-bottom:6px;display:flex;justify-content:space-between}
+.pillen{display:flex;gap:8px}
+.pil{flex:1;border-radius:14px;padding:11px 4px;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--soft);
+  display:flex;align-items:center;justify-content:center;gap:7px}
+.pil i{width:12px;height:12px;border-radius:50%;flex:none}
+.pil.aan{color:var(--ink);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.pil.Y i{background:var(--Y)}.pil.P i{background:var(--P)}.pil.M i{background:var(--M)}
+
+.maand{margin-top:20px}
+.maand h2{font:700 21px/1.2 Georgia,serif;text-transform:capitalize}
+.telling{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--soft);margin:4px 0 8px}
+.telling span{display:inline-flex;align-items:center;gap:5px}
+.telling i{width:10px;height:10px;border-radius:50%}
+.telling b{color:var(--ink)}
+.telling .open b{color:var(--warn)}
+.raster{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wd{font-size:11px;text-align:center;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;padding-bottom:2px}
+.cel{background:var(--card);border-radius:9px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.cel.oud{opacity:.45}
+.cel.nu{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.cel.we .dag{color:var(--soft)}
+.dag{height:21px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:3px;width:100%}
+.dag u{width:5px;height:5px;border-radius:50%;background:var(--ink);text-decoration:none}
+.half{height:31px;width:100%;display:flex;border-top:1px solid var(--line);font-size:13px;font-weight:800}
+.half.leeg{align-items:center;justify-content:center;color:#cfc8b6;font-weight:400;font-size:12px;background:#faf6ec}
+.half.leeg.gat{background:#fdeceA;color:var(--warn);box-shadow:inset 0 0 0 1.5px #e9a199}
+.seg{flex:1;display:flex;align-items:center;justify-content:center;min-width:0}
+.half.n3{font-size:10.5px}
+.leg{font-size:12px;color:var(--soft);margin-top:8px;text-align:center}
+.meer{display:block;margin:22px auto 0;padding:11px 18px;border-radius:99px;border:1.5px solid var(--ink);font-weight:700}
+
+.balk{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(245,240,230,.94);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.balk .in{max-width:516px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.knop{flex:1;border-radius:13px;padding:12px 8px;font-weight:700;background:var(--ink);color:#f5f0e6;font-size:15px}
+.knop.wa{background:#1f8f55}
+.knop.licht{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.status{flex:none;font-size:11px;color:var(--soft);width:62px;text-align:center;line-height:1.2}
+.status.fout{color:var(--warn);font-weight:700}
+
+.scherm{position:fixed;inset:0;z-index:20;background:rgba(20,30,25,.5);display:none;align-items:flex-end;justify-content:center}
+.scherm.open{display:flex}
+.blad{background:var(--card);width:100%;max-width:540px;border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));
+  max-height:92vh;overflow:auto}
+.blad h3{font:700 21px/1.2 Georgia,serif;margin-bottom:4px}
+.blad .sub{font-size:14px;color:var(--soft);margin-bottom:14px}
+.blad .lab{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:14px 0 6px}
+.groot{display:flex;flex-direction:column;gap:10px}
+.groot button{border-radius:16px;padding:17px;font:700 19px/1 Georgia,serif}
+textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink);resize:vertical;min-height:62px}
+.ritme{display:grid;grid-template-columns:54px repeat(7,1fr);gap:4px;align-items:center}
+.ritme .k{font-size:11px;text-align:center;color:var(--soft);text-transform:uppercase}
+.ritme .r{font-size:13px;font-weight:600}
+.vak{height:38px;border-radius:9px;border:1.5px solid var(--line);background:#faf6ec;width:100%}
+.keuze{display:flex;gap:6px}
+.keuze button{flex:1;padding:10px 2px;border-radius:11px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:#fff}
+.keuze button.aan{background:var(--ink);color:#f5f0e6;border-color:var(--ink)}
+.vink{display:flex;gap:9px;align-items:center;margin-top:14px;font-size:14px}
+.vink input{width:20px;height:20px;accent-color:var(--ink)}
+.acties{display:flex;gap:8px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;
+  padding:9px 16px;border-radius:99px;font-size:14px;font-weight:600;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.zien{opacity:1}
+.demo{background:#fff4d6;border:1px solid #e9cf86;border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true">
+    <path d="M3 30 Q27 2 51 30" fill="none" stroke="#23372f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M3 30 H51" stroke="#23372f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M13 30V21M20 30V15.500M27 30V14M34 30V15.500M41 30V21" stroke="#23372f" stroke-width="2" stroke-linecap="round"/>
+    <path d="M1 36 q4.500 -3 9 0 t9 0 t9 0 t9 0 t9 0 t7 0" fill="none" stroke="#2a7f86" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <div><h1>Wite Brege</h1><p>Wie doet wanneer de paarden</p></div>
+</header>
+
+<div id="demo"></div>
+<section class="today" id="vandaag"></section>
+
+<div class="kiezer">
+  <div class="lab"><span>Ik vul in voor</span><span>tik op een vak om te wisselen</span></div>
+  <div class="pillen" id="pillen"></div>
+</div>
+
+<main id="maanden"></main>
+<button class="meer" id="meer">Nog drie maanden verder</button>
+
+<div class="balk"><div class="in">
+  <button class="knop licht" id="btnRitme">Vast ritme</button>
+  <button class="knop wa" id="btnDeel">Deel week</button>
+  <div class="status" id="status"></div>
+</div></div>
+
+<div class="scherm" id="scherm"><div class="blad" id="blad"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== Instelling: plak hier de web-app-URL van het Google-script ====== */
+const API_URL = '';
+/* ======================================================================== */
+
+const MENSEN = [{n:'Yara',i:'Y'},{n:'Prescilla',i:'P'},{n:'Melanie',i:'M'}];
+const DELEN = [{k:'o',naam:'Ochtend',kort:'ochtend',icoon:'☀'},{k:'a',naam:'Avond',kort:'avond',icoon:'☾'}];
+const WD = ['ma','di','wo','do','vr','za','zo'];
+const WDL = ['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag'];
+const MND = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const MNDK = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const datum = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const plus = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const wd = d => (d.getDay()+6)%7;
+const kort = d => WD[wd(d)] + ' ' + d.getDate() + ' ' + MNDK[d.getMonth()];
+const lang = d => WDL[wd(d)] + ' ' + d.getDate() + ' ' + MND[d.getMonth()];
+const letter = n => MENSEN.find(p => p.n === n).i;
+const laad = (k,f) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? f; } catch(e) { return f; } };
+const bewaar = () => { localStorage.setItem('wb-dagen', JSON.stringify(dagen)); localStorage.setItem('wb-wachtrij', JSON.stringify(wachtrij)); };
+
+let dagen = laad('wb-dagen', {});
+let wachtrij = laad('wb-wachtrij', []);
+let ik = localStorage.getItem('wb-ik');
+if (!MENSEN.some(p => p.n === ik)) ik = null;
+let maandenVooruit = 6;
+let bezig = false;
+
+const dag = s => dagen[s] || {o:[],a:[],n:''};
+
+function pasToe(st, op) {
+  const d = st[op.d] || (st[op.d] = {o:[],a:[],n:''});
+  if (op.t === 'note') { d.n = op.text; return; }
+  const set = new Set(d[op.p]);
+  op.on ? set.add(op.n) : set.delete(op.n);
+  d[op.p] = MENSEN.map(p => p.n).filter(n => set.has(n));
+}
+
+function doe(ops) {
+  if (!ops.length) return;
+  ops.forEach(op => pasToe(dagen, op));
+  wachtrij.push(...ops);
+  bewaar(); teken(); stuur();
+}
+
+/* ---------- synchroniseren ---------- */
+function status(t, fout) { const s = $('status'); s.textContent = t; s.classList.toggle('fout', !!fout); }
+
+async function stuur() {
+  if (!API_URL) { wachtrij = []; bewaar(); status('alleen dit toestel'); return; }
+  if (bezig || !wachtrij.length) return;
+  bezig = true; status('opslaan…');
+  const weg = wachtrij.slice();
+  let gelukt = false;
+  try {
+    const r = await fetch(API_URL, {method:'POST', body: JSON.stringify({ops: weg})});
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.fout || 'fout');
+    wachtrij = wachtrij.slice(weg.length);
+    dagen = j.days; wachtrij.forEach(op => pasToe(dagen, op));
+    bewaar(); teken(); status('opgeslagen ✓'); gelukt = true;
+  } catch (e) {
+    status('geen verbinding, komt later', true);
+    setTimeout(stuur, 15000);
+  }
+  bezig = false;
+  if (gelukt && wachtrij.length) stuur();
+}
+
+async function haal() {
+  if (!API_URL || bezig || wachtrij.length || document.hidden) return;
+  try {
+    const r = await fetch(API_URL + '?t=' + Date.now());
+    const j = await r.json();
+    if (!j.ok || bezig || wachtrij.length) return;
+    if (JSON.stringify(j.days) !== JSON.stringify(dagen)) { dagen = j.days; bewaar(); teken(); }
+    status('bijgewerkt ✓');
+  } catch (e) { status('geen verbinding', true); }
+}
+
+/* ---------- tekenen ---------- */
+const chips = namen => namen.map(n => `<span class="chip p-${letter(n)}">${n}</span>`).join('');
+const namenTekst = namen => namen.length ? namen.join(' + ') : 'nog niemand';
+
+function tekenVandaag() {
+  const nu = new Date(), s = iso(nu), d = dag(s), morgen = dag(iso(plus(nu,1)));
+  let h = `<div class="kop">Vandaag</div><div class="datum">${lang(nu)}</div>`;
+  for (const p of DELEN) {
+    const wie = d[p.k];
+    h += `<div class="rij"><div class="deel">${p.icoon} ${p.naam}</div><div class="wie">` +
+      (wie.length ? chips(wie) : `<span class="niemand">nog niemand</span>`) +
+      (ik && !wie.includes(ik) && !wie.length ? `<button class="ikdoe" data-d="${s}" data-p="${p.k}">Ik doe het</button>` : '') +
+      `</div></div>`;
+  }
+  h += `<div class="extra">`;
+  if (d.n) h += `<div>📌 ${esc(d.n)}</div>`;
+  h += `<div><b>Morgen</b> · ☀ ${namenTekst(morgen.o)} · ☾ ${namenTekst(morgen.a)}</div>`;
+  if (ik) {
+    let eerst = null;
+    for (let i = 0; i < 200 && !eerst; i++) {
+      const x = plus(nu, i), dx = dag(iso(x));
+      for (const p of DELEN) if (dx[p.k].includes(ik) && !(i === 0 && p.k === 'o' && nu.getHours() >= 13)) { eerst = (i === 0 ? 'vandaag' : i === 1 ? 'morgen' : kort(x)) + ', ' + p.kort; break; }
+    }
+    h += `<div><b>${ik}</b>, jouw eerstvolgende beurt: ${eerst || 'nog niets ingevuld'}</div>`;
+  }
+  const notities = [];
+  for (let i = 1; i < 60 && notities.length < 3; i++) { const x = plus(nu,i), n = dag(iso(x)).n; if (n) notities.push(`<div>📌 <b>${kort(x)}</b> · ${esc(n)}</div>`); }
+  h += notities.join('') + `</div>`;
+  $('vandaag').innerHTML = h;
+}
+
+function tekenPillen() {
+  $('pillen').innerHTML = MENSEN.map(p => `<button class="pil ${p.i}${ik === p.n ? ' aan' : ''}" data-ik="${p.n}"><i></i>${p.n}</button>`).join('');
+}
+
+function halfHtml(s, p, namen, gat) {
+  const lab = `${kort(datum(s))} ${p.kort}: ${namenTekst(namen)}`;
+  if (!namen.length) return `<button class="half leeg${gat ? ' gat' : ''}" data-d="${s}" data-p="${p.k}" aria-label="${lab}">${p.icoon}</button>`;
+  return `<button class="half${namen.length > 2 ? ' n3' : ''}" data-d="${s}" data-p="${p.k}" aria-label="${lab}">` +
+    namen.map(n => `<span class="seg p-${letter(n)}">${letter(n)}</span>`).join('') + `</button>`;
+}
+
+function tekenMaanden() {
+  const nu = new Date(), vandaag = iso(nu), grens = iso(plus(nu, 13));
+  let h = '';
+  for (let m = 0; m <= maandenVooruit; m++) {
+    const eerste = new Date(nu.getFullYear(), nu.getMonth()+m, 1);
+    const aantal = new Date(eerste.getFullYear(), eerste.getMonth()+1, 0).getDate();
+    const tel = {Yara:0, Prescilla:0, Melanie:0}; let open = 0, cellen = '';
+    // in de lopende maand beginnen bij de maandag van deze week; oudere weken kosten alleen ruimte
+    const vanaf = m === 0 ? Math.max(1, nu.getDate() - wd(nu)) : 1;
+    for (let i = 0; i < wd(new Date(eerste.getFullYear(), eerste.getMonth(), vanaf)); i++) cellen += '<div></div>';
+    for (let n = 1; n <= aantal; n++) {
+      const x = new Date(eerste.getFullYear(), eerste.getMonth(), n), s = iso(x), d = dag(s);
+      const oud = s < vandaag;
+      for (const p of DELEN) { d[p.k].forEach(nm => tel[nm]++); if (!oud && !d[p.k].length) open++; }
+      if (n < vanaf) continue;
+      cellen +=`<div class="cel${oud ? ' oud' : ''}${s === vandaag ? ' nu' : ''}${wd(x) > 4 ? ' we' : ''}">` +
+        `<button class="dag" data-dag="${s}" aria-label="${lang(x)}, details">${n}${d.n ? '<u></u>' : ''}</button>` +
+        DELEN.map(p => halfHtml(s, p, d[p.k], !oud && s <= grens)).join('') + `</div>`;
+    }
+    h += `<section class="maand"><h2>${MND[eerste.getMonth()]} ${eerste.getFullYear()}</h2><div class="telling">` +
+      MENSEN.map(p => `<span><i class="p-${p.i}"></i>${p.n} <b>${tel[p.n]}</b></span>`).join('') +
+      (open ? `<span class="open"><b>${open}</b> open</span>` : `<span>alles gevuld ✓</span>`) + `</div>` +
+      `<div class="raster">${WD.map(w => `<div class="wd">${w}</div>`).join('')}${cellen}</div></section>`;
+    if (m === 0) h += `<p class="leg">boven ☀ ochtend · onder ☾ avond · tik op het dagnummer voor een notitie</p>`;
+  }
+  $('maanden').innerHTML = h;
+}
+
+function teken() { tekenVandaag(); tekenPillen(); tekenMaanden(); if (openDag) tekenDag(); }
+
+/* ---------- schermen ---------- */
+let openDag = null;
+const sluit = () => { $('scherm').classList.remove('open'); openDag = null; };
+const toon = html => { $('blad').innerHTML = html; $('scherm').classList.add('open'); };
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('zien'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('zien'), 1800); }
+
+function wieBenJij() {
+  toon(`<h3>Wie ben jij?</h3><p class="sub">Dan vul je met één tik je eigen beurten in. Je kunt later altijd wisselen.</p>
+    <div class="groot">${MENSEN.map(p => `<button class="p-${p.i}" data-ik="${p.n}">${p.n}</button>`).join('')}</div>`);
+}
+
+function kiesIk(n) { ik = n; localStorage.setItem('wb-ik', n); teken(); }
+
+function wissel(s, p) {
+  if (!ik) { wieBenJij(); return; }
+  const aan = !dag(s)[p].includes(ik);
+  doe([{t:'set', d:s, p, n:ik, on:aan}]);
+  if (navigator.vibrate) navigator.vibrate(8);
+  toast(`${ik} ${aan ? 'doet' : 'doet niet meer'} ${kort(datum(s))} ${DELEN.find(x => x.k === p).kort}`);
+}
+
+function tekenDag() {
+  const s = openDag, d = dag(s), actief = document.activeElement && document.activeElement.id === 'notitie';
+  if (actief) return;
+  toon(`<h3>${lang(datum(s)).replace(/^./, c => c.toUpperCase())}</h3><p class="sub">Tik een naam aan of uit.</p>` +
+    DELEN.map(p => `<div class="lab">${p.icoon} ${p.naam}</div><div class="pillen">` +
+      MENSEN.map(m => `<button class="pil ${m.i}${d[p.k].includes(m.n) ? ' aan' : ''}" data-zet="${p.k}" data-n="${m.n}"><i></i>${m.n}</button>`).join('') + `</div>`).join('') +
+    `<div class="lab">📌 Notitie voor deze dag</div><textarea id="notitie" maxlength="200" placeholder="Bijv. hoefsmid om 10 uur, of: Luna staat op rust">${esc(d.n)}</textarea>
+     <div class="acties"><button class="knop" data-klaar>Klaar</button></div>`);
+}
+
+function bewaarNotitie() {
+  const el = $('notitie'); if (!el || !openDag) return;
+  const t = el.value.trim();
+  if (t !== dag(openDag).n) doe([{t:'note', d:openDag, text:t}]);
+}
+
+/* vast ritme */
+let ritme = {wie:null, vak:new Set(), weken:8, overslaan:false};
+function tekenRitme() {
+  let raster = `<div class="ritme"><div></div>${WD.map(w => `<div class="k">${w}</div>`).join('')}`;
+  for (const p of DELEN) {
+    raster += `<div class="r">${p.icoon} ${p.kort}</div>`;
+    for (let w = 0; w < 7; w++) { const k = w + p.k; raster += `<button class="vak${ritme.vak.has(k) ? ' p-' + letter(ritme.wie) : ''}" data-vak="${k}" aria-label="${WDL[w]} ${p.kort}"></button>`; }
+  }
+  raster += `</div>`;
+  toon(`<h3>Vast ritme</h3><p class="sub">Vaste dagen in één keer invullen voor de komende weken. Losse dagen pas je daarna gewoon aan.</p>
+    <div class="lab">Voor wie</div><div class="pillen">${MENSEN.map(m => `<button class="pil ${m.i}${ritme.wie === m.n ? ' aan' : ''}" data-rwie="${m.n}"><i></i>${m.n}</button>`).join('')}</div>
+    <div class="lab">Welke dagdelen</div>${raster}
+    <div class="lab">Hoe ver vooruit</div><div class="keuze">${[[4,'4 weken'],[8,'8 weken'],[13,'3 mnd'],[26,'6 mnd']].map(([n,t]) => `<button class="${ritme.weken === n ? 'aan' : ''}" data-weken="${n}">${t}</button>`).join('')}</div>
+    <label class="vink"><input type="checkbox" id="overslaan"${ritme.overslaan ? ' checked' : ''}> Sla dagdelen over waar al iemand staat</label>
+    <div class="acties"><button class="knop licht" data-ritme="uit">Weghalen</button><button class="knop" data-ritme="aan">Invullen</button></div>
+    <div class="acties" style="margin-top:8px"><button class="knop licht" data-klaar>Sluiten</button></div>`);
+}
+
+function voerRitmeUit(aan) {
+  if (!ritme.vak.size) { toast('Kies eerst één of meer dagdelen'); return; }
+  const nu = new Date(), ops = [];
+  for (let i = 0; i < ritme.weken * 7; i++) {
+    const x = plus(nu, i), s = iso(x), d = dag(s);
+    for (const p of DELEN) {
+      if (!ritme.vak.has(wd(x) + p.k)) continue;
+      const staat = d[p.k].includes(ritme.wie);
+      if (aan && !staat && !(ritme.overslaan && d[p.k].length)) ops.push({t:'set', d:s, p:p.k, n:ritme.wie, on:true});
+      if (!aan && staat) ops.push({t:'set', d:s, p:p.k, n:ritme.wie, on:false});
+    }
+  }
+  doe(ops); sluit();
+  toast(ops.length ? `${ops.length} dagdelen ${aan ? 'ingevuld' : 'weggehaald'} voor ${ritme.wie}` : 'Er viel niets te wijzigen');
+}
+
+/* delen in WhatsApp */
+function weekNr(d) { const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); x.setUTCDate(x.getUTCDate() + 4 - (x.getUTCDay() || 7)); return Math.ceil(((x - Date.UTC(x.getUTCFullYear(),0,1)) / 864e5 + 1) / 7); }
+function deelTekst(start) {
+  const eind = plus(start, 6), open = [];
+  let t = `🐴 *Wite Brege* · week ${weekNr(start)} (${start.getDate()} ${MNDK[start.getMonth()]} t/m ${eind.getDate()} ${MNDK[eind.getMonth()]})\n\n`;
+  for (let i = 0; i < 7; i++) {
+    const x = plus(start, i), d = dag(iso(x));
+    t += `*${kort(x)}*  ☀ ${d.o.join(' + ') || '❓'}  ·  🌙 ${d.a.join(' + ') || '❓'}${d.n ? '\n   📌 ' + d.n : ''}\n`;
+    for (const p of DELEN) if (!d[p.k].length) open.push(WD[wd(x)] + ' ' + p.kort);
+  }
+  t += open.length ? `\n⚠️ Nog open: ${open.join(', ')}\n` : `\n✅ Alles is gevuld\n`;
+  return t + `\nInvullen of ruilen: ${location.origin}${location.pathname}`;
+}
+function deelScherm() {
+  const nu = new Date(), ma = plus(nu, -wd(nu)), vol = plus(ma, 7);
+  toon(`<h3>Deel het rooster</h3><p class="sub">Opent WhatsApp met het weekoverzicht als bericht. Kies daar de groep.</p>
+    <div class="groot"><button class="p-P" data-deel="${iso(ma)}">Deze week (${weekNr(ma)})</button><button class="p-M" data-deel="${iso(vol)}">Volgende week (${weekNr(vol)})</button></div>
+    <div class="acties"><button class="knop licht" data-klaar>Sluiten</button></div>`);
+}
+
+/* ---------- klikken ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) { if (e.target.id === 'scherm') { bewaarNotitie(); sluit(); } return; }
+  const ds = b.dataset;
+  if (ds.ik) { kiesIk(ds.ik); if ($('scherm').classList.contains('open') && !openDag) sluit(); }
+  else if (ds.d) wissel(ds.d, ds.p);
+  else if (ds.dag) { openDag = ds.dag; tekenDag(); }
+  else if (ds.zet) { bewaarNotitie(); doe([{t:'set', d:openDag, p:ds.zet, n:ds.n, on:!dag(openDag)[ds.zet].includes(ds.n)}]); }
+  else if ('klaar' in ds) { bewaarNotitie(); sluit(); }
+  else if (ds.rwie) { ritme.wie = ds.rwie; tekenRitme(); }
+  else if (ds.vak) { ritme.vak.has(ds.vak) ? ritme.vak.delete(ds.vak) : ritme.vak.add(ds.vak); tekenRitme(); }
+  else if (ds.weken) { ritme.weken = +ds.weken; tekenRitme(); }
+  else if (ds.ritme) voerRitmeUit(ds.ritme === 'aan');
+  else if (ds.deel) { window.open('https://wa.me/?text=' + encodeURIComponent(deelTekst(datum(ds.deel))), '_blank'); sluit(); }
+  else if (b.id === 'btnRitme') { ritme.wie = ik || MENSEN[0].n; tekenRitme(); }
+  else if (b.id === 'btnDeel') deelScherm();
+  else if (b.id === 'meer') { maandenVooruit += 3; tekenMaanden(); }
+});
+document.addEventListener('change', e => { if (e.target.id === 'overslaan') ritme.overslaan = e.target.checked; });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { haal(); tekenVandaag(); } });
+
+/* ---------- start ---------- */
+if (!API_URL) $('demo').innerHTML = `<div class="demo"><b>Proefversie.</b> Wat je invult blijft nu alleen op dit toestel staan. Zodra de koppeling met de Google Sheet erin zit, ziet iedereen hetzelfde.</div>`;
+teken();
+if (!ik) wieBenJij();
+status(API_URL ? '' : 'alleen dit toestel');
+stuur(); haal(); setInterval(haal, 30000);
+</script>
+</body>
+</html>
