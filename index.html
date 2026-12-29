@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#23372f">
-<title>Wite Brege · wie doet de paarden</title>
+<meta name="theme-color" content="#163a52">
+<title>De Wite Brêge · wie doet de paarden</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
 :root{
-  --paper:#f5f0e6; --card:#fffdf8; --ink:#23372f; --soft:#6d7b72; --line:#e2dccd;
+  --paper:#f7f6f0; --card:#fffefb; --ink:#163a52; --merk:#e2512c; --soft:#6d7b72; --line:#e2dccd;
   --Y:#c8553d; --P:#2a7f86; --M:#e3b23c; --warn:#b3261e;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -23,12 +25,13 @@ h1,h2,h3,p{margin:0}
 
 header{display:flex;align-items:center;gap:12px;padding:18px 2px 12px}
 header svg{flex:none}
-header h1{font:700 26px/1 Georgia,"Times New Roman",serif;letter-spacing:.2px}
+header h1{font:400 38px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
+header h1 i{color:var(--merk)}
 header p{font-size:13px;color:var(--soft);margin-top:3px}
 
 .today{background:var(--ink);color:#f5f0e6;border-radius:18px;padding:16px}
 .today .kop{font-size:12px;letter-spacing:.09em;text-transform:uppercase;opacity:.7}
-.today .datum{font:700 20px/1.2 Georgia,serif;margin:2px 0 12px}
+.today .datum{font:400 26px/1.2 "Instrument Serif",Georgia,serif;margin:2px 0 12px}
 .rij{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.14);min-height:50px}
 .rij .deel{width:92px;flex:none;font-weight:600}
 .rij .wie{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-items:center}
@@ -50,7 +53,7 @@ header p{font-size:13px;color:var(--soft);margin-top:3px}
 .pil.Y i{background:var(--Y)}.pil.P i{background:var(--P)}.pil.M i{background:var(--M)}
 
 .maand{margin-top:20px}
-.maand h2{font:700 21px/1.2 Georgia,serif;text-transform:capitalize}
+.maand h2{font:400 27px/1.2 "Instrument Serif",Georgia,serif;text-transform:capitalize}
 .telling{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--soft);margin:4px 0 8px}
 .telling span{display:inline-flex;align-items:center;gap:5px}
 .telling i{width:10px;height:10px;border-radius:50%}
@@ -85,11 +88,11 @@ header p{font-size:13px;color:var(--soft);margin-top:3px}
 .scherm.open{display:flex}
 .blad{background:var(--card);width:100%;max-width:540px;border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));
   max-height:92vh;overflow:auto}
-.blad h3{font:700 21px/1.2 Georgia,serif;margin-bottom:4px}
+.blad h3{font:400 28px/1.2 "Instrument Serif",Georgia,serif;margin-bottom:4px}
 .blad .sub{font-size:14px;color:var(--soft);margin-bottom:14px}
 .blad .lab{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:14px 0 6px}
 .groot{display:flex;flex-direction:column;gap:10px}
-.groot button{border-radius:16px;padding:17px;font:700 19px/1 Georgia,serif}
+.groot button{border-radius:16px;padding:15px;font:400 25px/1 "Instrument Serif",Georgia,serif}
 textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink);resize:vertical;min-height:62px}
 .ritme{display:grid;grid-template-columns:54px repeat(7,1fr);gap:4px;align-items:center}
 .ritme .k{font-size:11px;text-align:center;color:var(--soft);text-transform:uppercase}
@@ -110,13 +113,7 @@ textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12
 <body>
 
 <header>
-  <svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true">
-    <path d="M3 30 Q27 2 51 30" fill="none" stroke="#23372f" stroke-width="3" stroke-linecap="round"/>
-    <path d="M3 30 H51" stroke="#23372f" stroke-width="3" stroke-linecap="round"/>
-    <path d="M13 30V21M20 30V15.500M27 30V14M34 30V15.500M41 30V21" stroke="#23372f" stroke-width="2" stroke-linecap="round"/>
-    <path d="M1 36 q4.500 -3 9 0 t9 0 t9 0 t9 0 t9 0 t7 0" fill="none" stroke="#2a7f86" stroke-width="2" stroke-linecap="round"/>
-  </svg>
-  <div><h1>Wite Brege</h1><p>Wie doet wanneer de paarden</p></div>
+  <div><h1>De Wite <i>Brêge</i></h1><p>Wie doet wanneer de paarden</p></div>
 </header>
 
 <div id="demo"></div>
@@ -141,7 +138,7 @@ textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12
 
 <script>
 /* ====== Instelling: plak hier de web-app-URL van het Google-script ====== */
-const API_URL = '';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxjxu6yDJOtE8mm9Mw-o03aUXEvB60HNks6DJ2CaqyGej--AnA4cM-0HL0G9oSogTVwlw/exec';
 /* ======================================================================== */
 
 const MENSEN = [{n:'Yara',i:'Y'},{n:'Prescilla',i:'P'},{n:'Melanie',i:'M'}];
@@ -169,6 +166,7 @@ let ik = localStorage.getItem('wb-ik');
 if (!MENSEN.some(p => p.n === ik)) ik = null;
 let maandenVooruit = 6;
 let bezig = false;
+let versie = 0;
 
 const dag = s => dagen[s] || {o:[],a:[],n:''};
 
@@ -182,6 +180,7 @@ function pasToe(st, op) {
 
 function doe(ops) {
   if (!ops.length) return;
+  versie++;
   ops.forEach(op => pasToe(dagen, op));
   wachtrij.push(...ops);
   bewaar(); teken(); stuur();
@@ -201,6 +200,7 @@ async function stuur() {
     const j = await r.json();
     if (!j.ok) throw new Error(j.fout || 'fout');
     wachtrij = wachtrij.slice(weg.length);
+    versie++;
     dagen = j.days; wachtrij.forEach(op => pasToe(dagen, op));
     bewaar(); teken(); status('opgeslagen ✓'); gelukt = true;
   } catch (e) {
@@ -213,10 +213,12 @@ async function stuur() {
 
 async function haal() {
   if (!API_URL || bezig || wachtrij.length || document.hidden) return;
+  const v = versie;
   try {
     const r = await fetch(API_URL + '?t=' + Date.now());
     const j = await r.json();
-    if (!j.ok || bezig || wachtrij.length) return;
+    // een antwoord dat onderweg was terwijl er iets wijzigde is verouderd
+    if (!j.ok || bezig || wachtrij.length || v !== versie) return;
     if (JSON.stringify(j.days) !== JSON.stringify(dagen)) { dagen = j.days; bewaar(); teken(); }
     status('bijgewerkt ✓');
   } catch (e) { status('geen verbinding', true); }
@@ -369,7 +371,7 @@ function voerRitmeUit(aan) {
 function weekNr(d) { const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); x.setUTCDate(x.getUTCDate() + 4 - (x.getUTCDay() || 7)); return Math.ceil(((x - Date.UTC(x.getUTCFullYear(),0,1)) / 864e5 + 1) / 7); }
 function deelTekst(start) {
   const eind = plus(start, 6), open = [];
-  let t = `🐴 *Wite Brege* · week ${weekNr(start)} (${start.getDate()} ${MNDK[start.getMonth()]} t/m ${eind.getDate()} ${MNDK[eind.getMonth()]})\n\n`;
+  let t = `🐴 *De Wite Brêge* · week ${weekNr(start)} (${start.getDate()} ${MNDK[start.getMonth()]} t/m ${eind.getDate()} ${MNDK[eind.getMonth()]})\n\n`;
   for (let i = 0; i < 7; i++) {
     const x = plus(start, i), d = dag(iso(x));
     t += `*${kort(x)}*  ☀ ${d.o.join(' + ') || '❓'}  ·  🌙 ${d.a.join(' + ') || '❓'}${d.n ? '\n   📌 ' + d.n : ''}\n`;

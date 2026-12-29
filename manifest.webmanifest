@@ -1,9 +1,9 @@
 {
-  "name": "Wite Brege paardenrooster",
-  "short_name": "Wite Brege",
+  "name": "De Wite Brêge paardenrooster",
+  "short_name": "Wite Brêge",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f5f0e6",
-  "theme_color": "#23372f",
+  "background_color": "#f7f6f0",
+  "theme_color": "#163a52",
   "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }
